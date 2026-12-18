@@ -7,3 +7,6 @@ backup/
 # Temp files and report folders
 *.tmp
 pral-report-*/
+
+# Release archive built by git archive
+dist/
