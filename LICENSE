@@ -1,6 +1,11 @@
 MIT License
 
-Copyright (c) 2026 thundergod60
+Copyright (c) 2026 PRAL contributors
+
+PRAL is an unofficial fork of PokeEssentialsAccess (https://github.com/tiflojuegos-com/PokeEssentialsAccess),
+Copyright (c) 2026 tiflojuegos-com, released under the MIT License reproduced below. The engine it patches —
+the world model, the router, the locator and guide, the puzzles and the PA3D positional audio — is that
+project's work, unmodified. See NOTICE for the full attribution.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +24,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-party components (not redistributed by this repository)
+
+  - PokeEssentialsAccess — MIT, © 2026 tiflojuegos-com.
+  - prism / prism.dll — © Ethin Probst, MPL-2.0. Not used by PRAL: the speech backend is Reborn's own.
+  - phonon.dll (Steam Audio) — © Valve Corporation, used by the 3D beacons through PA3D_steam.dll.
+  - pkreborn-access — GPL-3.0, © Lorenzo (fclorenzo). No file from it is included here. If you add its
+    pra-accessible-summary.rb to your game, that file stays under GPL-3.0 and is not part of this repository.

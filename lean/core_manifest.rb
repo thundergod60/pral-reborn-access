@@ -1,0 +1,171 @@
+# PRAL core load order (0.9.5-lean.17). Installed over accessibility/core/manifest.rb.
+#
+# Blindstep owns the voice, so the readers that would speak a second time are not loaded: bag, shop, party slots,
+# dex screen, trainer card, load/save, pause, title and the v21/v22 screens, the battle scene readers, the field
+# readers and the plugins. What stays is the engine: the world model, the router, the locator and guide, the 3D
+# beacons, the puzzles, and the summary readers blindstep does not cover.
+#
+# A few files a browsable menu would call a "reader" are loaded because they register no hooks of their own: they
+# are helper modules whose functions the summary and the puzzle assist call (DexEntry.form_name, Marking.shown,
+# Party.shiny?, Berry.state_suffix, Options.row, Battle.announce_hp and its neighbours, CommandHelp.current,
+# PictureCues, HallOfFame.bind). Loaded, they narrate nothing by themselves.
+#
+# puzzles/auto is listed after nav/locator, not with the other puzzles: its last lines register on Locator at load
+# time (register_rule, teleport_cause, move_cause), and loading it before Locator existed aborted the file halfway
+# with a NameError — the puzzle answers, the control facets and the Interpreter hooks written below those lines
+# never ran. It still loads before the first map frame, so nothing else changes.
+%w[
+  foundation/failures
+  sound/catalog
+  foundation/config
+  foundation/const
+  foundation/plugins
+  foundation/paths
+  util/kv_file
+  foundation/i18n
+  util/grouping
+  util/text
+  util/player
+  foundation/game
+  foundation/engine
+  foundation/game_lang
+  foundation/system_lang
+  foundation/settings
+  foundation/events
+  foundation/caches
+  foundation/clipboard
+  foundation/perf
+  foundation/dictionary
+  foundation/tags
+  foundation/map_names
+  foundation/marks
+  data/data
+  data/data_fallback
+  data/gen6/data_g6
+  data/v21/data_v21
+  foundation/clock
+  speech/text
+  speech/backend
+  speech/categories
+  speech/speech
+  speech/history
+  speech/verbosity
+  speech/verbosity_schemes
+  input/hooks
+  util/rgss_memory
+  util/paint_capture
+  input/keyboard
+  input/focus
+  input/remap
+  input/native_keys
+  input/key_hints
+  input/input
+  input/frame
+  input/control
+  input/diag
+  menus/config_menu
+  menus/config_rows
+  menus/config_dicts
+  menus/config_verbosity
+  menus/config_remap
+  world/epoch
+  world/visits
+  world/engine
+  world/terrain
+  world/flags
+  world/events
+  world/floors
+  world/probe
+  world/neighbours
+  world/lens
+  world/mechanics
+  world/mechanics/builder
+  world/mechanics/grid
+  world/mechanics/state
+  world/mechanics/facing
+  world/mechanics/links
+  routes/routes
+  routes/effects
+  routes/rides
+  routes/moves
+  routes/moves_terrain
+  routes/moves_fast
+  routes/moves_cost
+  routes/limits
+  routes/search
+  routes/jumps
+  routes/flood
+  routes/launch
+  routes/regions
+  routes/regions_router
+  routes/pushes
+  routes/push_pairs
+  routes/controls
+  routes/planner
+  routes/text
+  routes/trail
+  sound/native
+  sound/flat
+  sound/pa3d
+  sound/mixer
+  sound/scene
+  sound/scheduler
+  sound/cues
+  sound/feedback
+  sound/pral_audio
+  sound/glossary
+  field/contextual
+  field/field_states
+  puzzles/puzzles
+  puzzles/phases
+  puzzles/reach
+  menus/cursor
+  menus/focus_reader
+  menus/menus
+  menus/info_window
+  menus/pral_options
+  menus/pral_settings
+  menus/picture_cues
+  menus/move_list
+  menus/marking
+  menus/pokedex_entry
+  party/party_storage
+  party/summary
+  party/gen6/summary_g6
+  field/hall_of_fame
+  field/berry
+  field/event_timer
+  battle/battle
+  battle/move_info
+  battle/pokedex
+  nav/locator_naming
+  nav/locator_surfaces
+  nav/region_map
+  nav/town_map
+  nav/locator
+  puzzles/auto
+  nav/event_rows
+  nav/scene_triggers
+  nav/healing_floors
+  nav/guide
+  nav/camera_text
+  nav/camera
+  routes/sight
+  nav/forced_move
+  nav/held_carry
+  nav/surfaces
+  nav/pathfinder
+  nav/route_search
+  nav/route_grid
+  nav/event_pages
+  nav/route_water
+  nav/route_gates
+  nav/field_moves
+  nav/map_meta
+  dialogue/dialogue
+  util/recorder
+  util/selfcheck
+  util/silence
+  nav/pral_autowalk
+  nav/pral_compat
+]

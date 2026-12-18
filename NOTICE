@@ -1,0 +1,38 @@
+PRAL — Pokémon Reborn Access: Lean
+Version 0.9.5-lean.17
+
+This distribution contains patch files only. It does not contain, and does not redistribute, the source tree of
+PokeEssentialsAccess: the user installs that project with its own launcher, and install.sh replaces five of its
+files at the user's request.
+
+Upstream
+  PokeEssentialsAccess
+  Copyright (c) 2026 tiflojuegos-com
+  MIT License — https://github.com/tiflojuegos-com/PokeEssentialsAccess
+  Patched files: core/speech/backend.rb, core/dialogue/dialogue.rb, core/manifest.rb,
+  game/manifest.rb, common/rv_common/manifest.rb. Added files: core/nav/pral_compat.rb,
+  core/nav/pral_autowalk.rb, core/menus/pral_options.rb, core/menus/pral_settings.rb,
+  core/sound/pral_audio.rb.
+
+Scope
+  PRAL is a Pokémon Reborn patch, not a redistribution of PokeEssentialsAccess for other games. It removes the
+  mod's speech and its duplicated footsteps on the assumption that the game already has both, and install.sh
+  refuses to apply it to a game without Reborn's blindstep for that reason.
+  The MIT notice is reproduced in LICENSE, as that licence requires.
+
+Not included, referenced only
+  pkreborn-access — Copyright (c) Lorenzo (fclorenzo), GPL-3.0.
+    No file from it is present here. Its filter and key conventions inspired pral_compat.rb, and its auto-walk
+    (pra-walk.rb: the route key moves the player along the route) inspired pral_autowalk.rb; both were written
+    from scratch against PokeEssentialsAccess's MIT code. Do not add its files to this repository: GPL-3.0 would
+    then cover the combined distribution.
+
+Runtime components owned by others, installed with the game or with PokeEssentialsAccess
+  libTolk.dll — the screen-reader bridge Reborn ships; PRAL speaks through it via the game's own TextToSpeech.
+  prism.dll — Copyright (c) Ethin Probst, MPL-2.0. Present in PokeEssentialsAccess's lib/, unused by PRAL.
+  phonon.dll (Steam Audio) — Copyright (c) Valve Corporation. Used by PA3D_steam.dll for the 3D beacons.
+  Pokémon Reborn and its assets — property of their authors. Not distributed here.
+
+Trademarks
+  Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.
+  This project is unofficial fan work and is not endorsed by them.

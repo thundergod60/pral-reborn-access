@@ -1,0 +1,9 @@
+# Local backups made by install.sh
+backup/
+
+# Freebuff workspace data
+.freebuff/
+
+# Temp files and report folders
+*.tmp
+pral-report-*/
